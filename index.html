@@ -251,27 +251,25 @@
 const PLANS = {
   "actuel": {
     "label": "Planning actuel",
-    "sub": "Semaine type",
-    "note": "",
+    "sub": "BJJ lun/mar/jeu · PowerCamp lun/mer/sam · boxe mercredi soir",
+    "note": "PowerCamp 3×/sem = 7,70 €/séance (sous ton minimum de 4). AdamClub 1×/sem = 6,93 €/séance (forfait 2 créneaux, 1 utilisé).",
     "day_start": "06:00",
     "day_end": "22:00",
     "sessions": [
       {"day":"Lundi","start":"12:15","end":"13:15","sport":"WOD","place":"PowerCamp"},
-      {"day":"Lundi","start":"20:00","end":"21:00","sport":"Boxe Anglaise","place":"AdamClub"},
-      {"day":"Mardi","start":"19:00","end":"20:00","sport":"BJJ","place":"LifeAcademy"},
+      {"day":"Lundi","start":"19:00","end":"20:00","sport":"BJJ","place":"LifeAcademy"},
+      {"day":"Mardi","start":"19:00","end":"21:00","sport":"BJJ","place":"LifeAcademy"},
       {"day":"Mercredi","start":"12:15","end":"13:15","sport":"Force","place":"PowerCamp","note":"Renfo"},
       {"day":"Mercredi","start":"20:00","end":"21:00","sport":"Boxe Anglaise","place":"AdamClub"},
-      {"day":"Jeudi","start":"12:15","end":"13:15","sport":"Gymnastique","place":"PowerCamp"},
-      {"day":"Jeudi","start":"19:00","end":"20:00","sport":"BJJ","place":"LifeAcademy"},
-      {"day":"Vendredi","start":"18:30","end":"19:30","sport":"WOD","place":"PowerCamp"},
+      {"day":"Jeudi","start":"19:00","end":"21:00","sport":"BJJ","place":"LifeAcademy"},
       {"day":"Samedi","start":"10:30","end":"12:00","sport":"WOD","place":"PowerCamp"}
     ],
     "subscriptions": [
-      {"name":"PowerCamp","type":"WOD / Force / Gym","billing":"Mensuel","amount":100,"per_month":100,"per_week":5,"per_session":4.62,"status":"Actif"},
-      {"name":"AdamClub","type":"Club boxe","billing":"Annuel","amount":360,"per_month":30,"per_week":2,"per_session":3.46,"status":"Actif"},
-      {"name":"LifeAcademy","type":"Club BJJ","billing":"Annuel","amount":800,"per_month":66.67,"per_week":2,"per_session":7.70,"status":"Actif"}
+      {"name":"PowerCamp","type":"WOD / Force","billing":"Mensuel","amount":100,"per_month":100,"per_week":3,"per_session":7.70,"status":"Actif"},
+      {"name":"AdamClub","type":"Club boxe","billing":"Annuel","amount":360,"per_month":30,"per_week":1,"per_session":6.93,"status":"Actif"},
+      {"name":"LifeAcademy","type":"Club BJJ","billing":"Annuel","amount":800,"per_month":66.67,"per_week":3,"per_session":5.13,"status":"Actif"}
     ],
-    "totals": {"per_month":196.67,"per_year":2360,"hours_week":9.5,"sessions_week":9}
+    "totals": {"per_month":196.67,"per_year":2360,"hours_week":9.5,"sessions_week":7}
   },
   "onair": {
     "label": "Sans AdamClub — OnAir boxe ×2 + WTB ×4",
@@ -491,13 +489,13 @@ buildCompare();
 // plan picker
 const pick = el("planPick");
 pick.innerHTML = Object.entries(PLANS).map(([k,p])=>`<option value="${k}">${p.label}</option>`).join("");
-let curPlan = "onair";
-try{ const s = localStorage.getItem("planningPlan"); if(s) curPlan = s; }catch(e){}
-if(!PLANS[curPlan]) curPlan = "onair";
+let curPlan = "actuel";
+try{ const s = localStorage.getItem("planningPlanV2"); if(s) curPlan = s; }catch(e){}
+if(!PLANS[curPlan]) curPlan = "actuel";
 pick.value = curPlan;
 pick.onchange = () => {
   curPlan = pick.value;
-  try{ localStorage.setItem("planningPlan",curPlan); }catch(e){}
+  try{ localStorage.setItem("planningPlanV2",curPlan); }catch(e){}
   render(PLANS[curPlan]);
 };
 
